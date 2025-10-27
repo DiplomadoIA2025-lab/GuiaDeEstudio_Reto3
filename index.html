@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio: Reto 3</title>
+    <!-- Incluimos Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilos para el "stepper" o navegador de diapositivas */
+        .stepper-btn {
+            @apply border-2 border-slate-700 bg-slate-800 text-slate-400 py-2 px-4 rounded-full font-semibold transition-all duration-300;
+        }
+        .stepper-btn.active {
+            @apply bg-sky-600 text-white border-sky-500 shadow-lg shadow-sky-600/30;
+        }
+        .stepper-line {
+            @apply h-1 w-full bg-slate-700;
+        }
+        
+        /* Estilos para los bloques de contenido */
+        .slide-content {
+            display: none; /* Ocultos por defecto */
+        }
+        .slide-content.active {
+            display: block; /* Se muestra el activo */
+        }
+
+        /* Bloque de Analogía */
+        .analogy-box {
+            @apply bg-sky-900 bg-opacity-40 border border-sky-700 p-5 rounded-lg mt-4 text-sky-100;
+        }
+        
+        /* Bloque de Mini-Reto */
+        .challenge-box {
+            @apply bg-green-900 bg-opacity-40 border border-green-700 p-5 rounded-lg mt-6;
+        }
+
+        /* Bloque de ¡OJO! */
+        .warning-box {
+             @apply bg-amber-900 bg-opacity-40 border border-amber-700 p-5 rounded-lg mt-6 text-amber-100;
+        }
+
+        /* Estilo del bloque de código */
+        pre {
+            @apply bg-slate-950 border border-slate-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto;
+        }
+        code {
+            @apply bg-slate-700 text-sky-300 rounded px-1.5 py-0.5 font-mono;
+        }
+        pre code {
+            @apply bg-transparent text-inherit rounded-none p-0;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-gray-200 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Título Principal -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-black text-sky-400">Guía de Estudio: Reto 3 🎯</h1>
+            <p class="text-xl text-gray-300 mt-2">¡A enseñarle al "cerebrito" a estimar números!</p>
+            [Image of a target with an arrow hitting the bullseye]
+        </header>
+
+        <!-- Navegador de Diapositivas (Stepper) -->
+        <nav class="flex items-center justify-between mb-8 max-w-4xl mx-auto">
+            <button class="stepper-btn active" data-step="0">1</button>
+            <div class="stepper-line"></div>
+            <button class="stepper-btn" data-step="1">2</button>
+            <div class="stepper-line"></div>
+            <button class="stepper-btn" data-step="2">3</button>
+            <div class="stepper-line"></div>
+            <button class="stepper-btn" data-step="3">4</button>
+            <div class="stepper-line"></div>
+            <button class="stepper-btn" data-step="4">5</button>
+             <div class="stepper-line"></div>
+            <button class="stepper-btn" data-step="5">6</button>
+             <div class="stepper-line"></div>
+            <button class="stepper-btn" data-step="6">7</button>
+        </nav>
+
+        <!-- Contenedor de Diapositivas -->
+        <main class="bg-slate-800 border border-slate-700 rounded-2xl shadow-2xl p-6 md:p-10 min-h-[400px]">
+
+            <!-- Diapositiva 0: Repaso Carga y Filtro (¡Igual!) -->
+            <section class="slide-content active" data-slide="0">
+                <h2 class="text-3xl font-bold mb-4 text-sky-400 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                    Módulo 1: Carga y Filtro (¡Pan comido!)
+                </h2>
+                <p class="text-lg mb-4">¡Quiubo, veci! Los primeros dos pasos del Reto 3 son ¡exactamente iguales a los del Reto 2!</p>
+                
+                <p class="font-semibold text-xl mt-6">Pasos 1 y 2 (¡Idénticos al Reto 2!):</p>
+                <ol class="list-decimal list-inside text-lg space-y-2 mt-2 mb-4">
+                    <li>Importar Pandas: <code>import pandas as pd</code></li>
+                    <li>Cargar los datos desde la URL: <code>df = pd.read_csv(url)</code></li>
+                    <li>Filtrar por calidad <b>5 y 6</b>: <code>df_filtered = df[df['quality'].isin([5, 6])]</code></li>
+                </ol>
+                
+                <pre><code class="language-python"># Código completo de los primeros pasos (igual al Reto 2)
+import pandas as pd
+
+url = "https://archive.ics.uci.edu/static/public/186/data.csv"
+df = pd.read_csv(url)
+
+# Filtro por calidad 5 y 6
+df_filtered = df[df['quality'].isin([5, 6])]
+
+# Verifiquemos el tamaño (¡Tiene que dar (4974, 13)!)
+print(df_filtered.shape) 
+</code></pre>
+
+                <div class="challenge-box">
+                    <p class="font-bold text-green-300 text-lg">🧠 Mini-Reto: Repaso Rápido</p>
+                    <p class="mb-2">Copie y pegue el código de arriba en Colab. ¿Le salió <code>(4974, 13)</code>? ¡Perfecto! Si no, revise los pasos 1 y 2 de la guía del Reto 2. ¡Tiene que arrancar bien!</p>
+                </div>
+            </section>
+
+            <!-- Diapositiva 1: Separar X e y (¡Ojo a los cambios!) -->
+            <section class="slide-content" data-slide="1">
+                <h2 class="text-3xl font-bold mb-4 text-sky-400 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" /></svg>
+                    Módulo 2: Separar X e y (¡Pilas a los cambios!)
+                </h2>
+                <p class="text-lg mb-4">¡Listo, veci! Tenemos la tabla <code>df_filtered</code>. Ahora, a separar "ingredientes" (X) y "resultado" (y). ¡Pero ojo, que el Reto 3 cambia las reglas!</p>
+
+                <p class="font-semibold text-xl mt-6">Definir X (Los Ingredientes):</p>
+                <p class="text-lg mb-2">El reto pide: "Definir X con las características desde <b>0-9</b>". ¡Ojo, hasta la 9! Son las primeras <b>10 columnas</b> (no 11 como antes).</p>
+                <p class="text-lg mb-4">Usamos el poder <code>.iloc[filas, columnas]</code>:</p>
+                <pre><code class="language-python"># Todas las filas (:), columnas de la 0 HASTA la 10 (sin incluirla)
+X = df_filtered.iloc[:, 0:10]</code></pre>
+
+                <p class="font-semibold text-xl mt-6">Definir y (El Resultado):</p>
+                <p class="text-lg mb-2">El reto pide: "Definir y con la característica <b>'alcohol'</b>". ¡Ya no es 'quality'!</p>
+                <pre><code class="language-python">y = df_filtered['alcohol']</code></pre>
+
+                 <div class="warning-box">
+                    <p class="font-bold text-amber-300 text-lg">⚠️ ¡Los Dos Cambios Clave!</p>
+                    <p><b>X ahora es <code>0:10</code></b> (10 columnas, no 11).<br><b>y ahora es <code>'alcohol'</code></b> (no 'quality').</p>
+                    <p>¡Si no hace estos dos cambios, el resto del reto le va a salir mal!</p>
+                 </div>
+
+                <div class="challenge-box">
+                    <p class="font-bold text-green-300 text-lg">🧠 Mini-Reto: Chismosear Tamaños (¡Nuevos!)</p>
+                    <p class="mb-2">Después de correr esos dos comandos en Colab, verifique los tamaños con <code>.shape</code>:</p>
+                    <pre><code class="language-python">print("Tamaño de X:", X.shape)
+print("Tamaño de y:", y.shape)</code></pre>
+                    <p class="text-sm text-gray-400 mt-2">¿Le salió <code>(4974, 10)</code> para X y <code>(4974,)</code> para y? ¡Perfecto! Mismo número de filas (4974), pero X ahora tiene 10 columnas y "y" es la del alcohol.</p>
+                </div>
+            </section>
+            
+            <!-- Diapositiva 2: Introducción a Regresión -->
+            <section class="slide-content" data-slide="2">
+                 <h2 class="text-3xl font-bold mb-4 text-sky-400 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" /><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" /></svg>
+                    Módulo 3: ¡Cambiamos de Tarea! Regresión
+                </h2>
+                 <p class="text-lg mb-4">¡Listo, veci! Ya tenemos los datos (X y y). Ahora, recordemos la diferencia clave:</p>
+                 <ul class="list-disc list-inside text-lg space-y-2 mb-4 ml-4">
+                    <li><b>Clasificación (Reto 2):</b> Poner etiquetas (¿5 o 6?).</li>
+                    <li><b>Regresión (Este Reto):</b> Predecir un número (¿9.4?, ¿10.1?, ¿11.5?).</li>
+                 </ul>
+                 <p class="text-lg mb-4">Como queremos predecir el nivel de <b>alcohol</b> (que es un número), ¡esto es <b>Regresión</b>!</p>
+                 
+
+                 <div class="analogy-box">
+                    <p class="font-bold text-sky-300 text-lg">💡 Analogía del Adivino</p>
+                    <p><b>Clasificador (Reto 2):</b> Era como un oráculo que miraba los ingredientes y decía "Este vino será del grupo 5" o "Este será del grupo 6".</p>
+                    <p><b>Regresor (Este Reto):</b> Es como un adivino que mira los ingredientes y dice "¡Este vino tendrá <b>10.8</b> grados de alcohol!". Intenta pegarle al número exacto.</p>
+                 </div>
+                 
+                 <p class="text-lg mt-4">¡Como vamos a hacer Regresión, necesitamos un modelo "Regresor" de <code>sklearn</code>!</p>
+            </section>
+
+             <!-- Diapositiva 3: El MLPRegressor -->
+            <section class="slide-content" data-slide="3">
+                 <h2 class="text-3xl font-bold mb-4 text-sky-400 flex items-center gap-3">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10m0-2a3 3 0 015.657-1.657L17 8M10 20l4-4m0 0l4-4m-4 4H4" /></svg>
+                     Módulo 4: El "Cerebrito" MLPRegressor
+                </h2>
+                <p class="text-lg mb-4">El reto nos pide usar el primo del modelo anterior: el <b>MLPRegressor</b> (Multi-Layer Perceptron Regressor).</p>
+                 <p class="text-lg mb-4">¡Es la misma idea de "cerebrito" con neuronas y capas, pero ajustado para predecir números en vez de etiquetas!</p>
+                 
+
+                <p class="font-semibold text-xl mt-6">Importar la Herramienta Específica:</p>
+                 <p class="text-lg mb-4">Vive en el mismo "cajón" <code>neural_network</code> de <code>sklearn</code>. ¡Pero ojo al nombre!</p>
+                <pre><code class="language-python">from sklearn.neural_network import MLPRegressor # ¡No Classifier!</code></pre>
+
+                <p class="font-semibold text-xl mt-6">Crear el "Cerebrito" (¡Con los planos del Reto 3!):</p>
+                <p class="text-lg mb-2">Construimos el cerebro vacío con los parámetros del Reto 3:</p>
+                 <ul class="list-disc list-inside text-lg space-y-2 mb-4 ml-4">
+                     <li><code>hidden_layer_sizes=(100)</code>: ¡OJO! Ahora es <b>una sola capa</b> intermedia con <b>100 neuronas</b>. (Se recomienda poner <code>(100,)</code> con coma).</li>
+                     <li><code>random_state=10</code>: La misma semilla pa' que nos dé igual.</li>
+                     <li><code>activation='tanh'</code>: ¡OJO! Ahora pide la activación <b>'tanh'</b> (Tangente Hiperbólica), no 'logistic'.</li>
+                 </ul>
+                <pre><code class="language-python"># Creamos el objeto MLPRegressor con los parámetros NUEVOS
+mlp = MLPRegressor(hidden_layer_sizes=(100), random_state=10, activation='tanh')</code></pre>
+
+                 <div class="warning-box">
+                    <p class="font-bold text-amber-300 text-lg">⚠️ ¡Parámetros Nuevos y el Nombre Correcto!</p>
+                    <p>Asegúrese de usar <code>MLPRegressor</code> y los parámetros <code>(100)</code> y <code>'tanh'</code>. ¡Si usa los del Reto 2, le va a dar un resultado diferente!</p>
+                 </div>
+            </section>
+
+            <!-- Diapositiva 4: Entrenar el Modelo (.fit) -->
+            <section class="slide-content" data-slide="4">
+                <h2 class="text-3xl font-bold mb-4 text-sky-400 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                    Módulo 5: ¡A Estudiar Pa' Adivinar! (Entrenar con .fit)
+                </h2>
+                <p class="text-lg mb-4">¡Listo, veci! Ya tenemos el "cerebrito" <code>mlp</code> (ahora Regresor) creado y vacío. Toca ponerlo a "estudiar" con nuestros datos <code>X</code> (ingredientes) y <code>y</code> (¡ahora el alcohol!).</p>
+                <p class="text-lg mb-4">El comando es el mismo rey de siempre: <b><code>.fit()</code></b>.</p>
+
+                <div class="analogy-box">
+                    <p class="font-bold text-sky-300 text-lg">💡 Analogía del Aprendiz Adivino</p>
+                    <p><code>mlp = MLPRegressor(...)</code>: Contrató a un aprendiz de adivino (<code>mlp</code>) y le dio el manual (parámetros).</p>
+                    <p><code>X</code>, <code>y</code>: Le entrega miles de ejemplos de "ingredientes" (X) y el "nivel de alcohol" real que salió (y).</p>
+                    <p><b><code>mlp.fit(X, y)</code></b>: Le dice al aprendiz: "¡Mire estos ejemplos y APRENDA (ajústese) pa' que la próxima vez le atine al número!".</p>
+                    <p>El aprendiz empieza a mezclar (procesar datos), adivina "10.5", ve que era "9.4", dice "¡Upa, me pasé!", corrige su fórmula (ajusta pesos)... ¡hasta que sus "descaches" sean chiquitos!</p>
+                </div>
+
+                <p class="font-semibold text-xl mt-6">El Comando de Entrenamiento:</p>
+                <pre><code class="language-python"># Le pasamos los ingredientes (X) y los resultados (y=alcohol)
+mlp.fit(X, y)</code></pre>
+
+                <p class="text-lg my-4">Colab se va a quedar pensando un ratico. Al final, le mostrará la descripción del modelo ya entrenado. ¡Es normal que salga el aviso amarillo (Warning)!</p>
+
+                <div class="warning-box">
+                    <p class="font-bold text-amber-300 text-lg">⚠️ ¡El Aviso Amarillo (Warning)!</p>
+                    <p>Le va a salir casi seguro el <code>ConvergenceWarning</code>. ¡No es un error! Solo significa que el modelo paró de estudiar porque se le acabó el tiempo (las "rondas" por defecto), no porque estuviera 100% perfecto. ¡Para el reto, está perfecto!</p>
+                </div>
+
+                 <div class="challenge-box">
+                    <p class="font-bold text-green-300 text-lg">🧠 Mini-Reto: El Código Completo</p>
+                    <p class="mb-2">Junte los pasos: importe <code>MLPRegressor</code>, cree el <code>mlp</code> con los parámetros del Reto 3, y entrénelo con <code>.fit(X, y)</code>. ¡Copie y pegue todo el bloque en Colab!</p>
+                    <pre><code class="language-python">from sklearn.neural_network import MLPRegressor
+
+# Crear con parámetros EXACTOS del Reto 3
+mlp = MLPRegressor(hidden_layer_sizes=(100), random_state=10, activation='tanh')
+
+# Entrenar (X son 10 cols, y es 'alcohol')
+mlp.fit(X, y)</code></pre>
+                 </div>
+            </section>
+
+            <!-- Diapositiva 5: Evaluar el Modelo (¡Con Error!) -->
+            <section class="slide-content" data-slide="5">
+                 <h2 class="text-3xl font-bold mb-4 text-sky-400 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
+                     Módulo 6: ¿Qué Tan "Descachado" Quedó? (El Error MSE)
+                </h2>
+                <p class="text-lg mb-4">¡Listo el estimador! El "cerebrito" <code>mlp</code> ya estudió cómo predecir el alcohol. Ahora, ¿qué tan bien le fue?</p>
+                <p class="text-lg mb-4">En Regresión, no medimos "aciertos", medimos el <b>"Error"</b>: qué tan lejos quedaron las predicciones de los números reales. ¡Entre más chiquito el error, mejor!</p>
+                <p class="text-lg mb-4">El reto pide el <b>Mean Squared Error (MSE)</b> - Error Cuadrático Medio.</p>
+                
+
+                <p class="font-semibold text-xl mt-6">Paso 1: Hacer las Predicciones</p>
+                 <p class="text-lg mb-2">Primero, le pedimos al modelo que "adivine" el alcohol para todos nuestros vinos (usando la <code>X</code>). Esto se hace con <b><code>.predict()</code></b>:</p>
+                <pre><code class="language-python"># Le pasamos los ingredientes (X) y él nos devuelve sus "adivinanzas"
+y_pred = mlp.predict(X)</code></pre>
+                <p class="text-lg my-2">Ahora, <code>y_pred</code> es una lista larga con los 4974 niveles de alcohol que el modelo *predijo*.</p>
+
+                <p class="font-semibold text-xl mt-6">Paso 2: Calcular el MSE</p>
+                 <p class="text-lg mb-2">Necesitamos la herramienta pa' calcular el MSE. Vive en <code>sklearn.metrics</code>:</p>
+                <pre><code class="language-python">from sklearn.metrics import mean_squared_error</code></pre>
+                 <p class="text-lg my-2">Ahora, comparamos las respuestas reales (<code>y</code>) con las predicciones (<code>y_pred</code>):</p>
+                <pre><code class="language-python"># Comparamos los valores reales (y) con los predichos (y_pred)
+mse = mean_squared_error(y, y_pred)</code></pre>
+                 <p class="text-lg mt-2">¡Y listo! La variable <code>mse</code> ahora tiene el número que buscamos.</p>
+                 
+                 <div class="warning-box">
+                    <p class="font-bold text-amber-300 text-lg">⚠️ ¡No usar .score()!</p>
+                    <p>Si usted corre <code>mlp.score(X, y)</code> en un <b>Regressor</b>, ¡NO le da el MSE! Le da otra métrica llamada "R cuadrado" (R²), que es más enredada. El reto pide explícitamente el <b>MSE</b>, por eso toca hacerlo en dos pasos: <code>.predict()</code> y luego <code>mean_squared_error()</code>.</p>
+                 </div>
+            </section>
+            
+             <!-- Diapositiva 6: Solución Completa -->
+            <section class="slide-content" data-slide="6">
+                <h2 class="text-3xl font-bold mb-4 text-sky-400 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    Módulo 7: ¡El Código Completo y la Respuesta!
+                </h2>
+                <p class="text-lg mb-4">¡Llegamos, veci! Ya tiene todos los bloques. Ahora es solo juntarlos en Colab y ver el resultado final.</p>
+                
+                <p class="font-semibold text-xl mt-6">El Código Completo del Reto 3:</p>
+                <pre><code class="language-python"># 1. Cargar y filtrar datos (Calidad 5 y 6)
+import pandas as pd
+url = "https://archive.ics.uci.edu/static/public/186/data.csv"
+df = pd.read_csv(url)
+df_filtered = df[df['quality'].isin([5, 6])]
+
+# 2. Separar X (ingredientes 0-9) y y (resultado 'alcohol')
+X = df_filtered.iloc[:, 0:10]
+y = df_filtered['alcohol']
+
+# 3. Importar y crear el "cerebrito" MLPRegressor con parámetros exactos
+from sklearn.neural_network import MLPRegressor
+mlp = MLPRegressor(hidden_layer_sizes=(100), random_state=10, activation='tanh')
+
+# 4. Entrenar el "cerebrito"
+mlp.fit(X, y)
+
+# 5. Hacer predicciones y calcular el MSE
+from sklearn.metrics import mean_squared_error
+y_pred = mlp.predict(X)
+mse = mean_squared_error(y, y_pred)
+
+# 6. Imprimir el MSE
+print(f"Mean Squared Error: {mse}")</code></pre>
+
+                <p class="font-semibold text-xl mt-6">La Salida (Output) en Colab:</p>
+                <pre><code>Mean Squared Error: 0.7796509440266493</code></pre>
+                 <p class="text-sm text-gray-400 mb-4">(Puede que salga el aviso amarillo de ConvergenceWarning antes, ¡no importa!).</p>
+
+                <p class="text-lg my-4">Ahora, mire la pregunta del reto:</p>
+                <p class="text-lg my-4 italic bg-slate-700 p-4 rounded-lg">¿Cuál es la respuesta correcta?<br>
+                    a. 0.57<br>
+                    b. 0.67<br>
+                    c. 0.87<br>
+                    d. 0.77</p>
+                
+                <p class="text-lg my-4">¡Ahí está! El MSE <code>0.7796...</code> es súper cercano a <code>0.77</code>. <b>La correcta es la D</b>.</p>
+
+                <div class="analogy-box">
+                    <p class="font-bold text-sky-300 text-lg">💡 ¿Qué significa ese 0.77?</p>
+                     <p>Recuerde: MSE es el "Error Cuadrático Medio". ¡No es un porcentaje! Es el promedio de los "descaches" al cuadrado. Pa' entenderlo mejor, le sacamos la raíz cuadrada (RMSE):</p>
+                     <p>Raíz(0.7796...) ≈ <b>0.88</b></p>
+                     <p>Esto significa que, en promedio, el modelo se "descacha" por <b>0.88 grados de alcohol</b> al hacer sus predicciones. ¡Nada mal pa' empezar!</p>
+                </div>
+                
+                <p class="text-2xl font-bold text-center mt-8 text-green-400">¡Felicitaciones, veci! ¡Ya domina el Reto 3!</p>
+            </section>
+
+        </main>
+
+        <!-- Botones de Navegación -->
+        <footer class="flex justify-between mt-8">
+            <button id="prev-btn" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                &larr; Anterior
+            </button>
+            <button id="next-btn" class="bg-sky-600 hover:bg-sky-500 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                Siguiente &rarr;
+            </button>
+        </footer>
+
+    </div>
+
+    <script>
+        let currentStep = 0;
+        const slides = document.querySelectorAll('.slide-content');
+        const stepperButtons = document.querySelectorAll('.stepper-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const totalSteps = slides.length;
+
+        function showSlide(step) {
+            // Ocultar todas las diapositivas
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            // Mostrar la diapositiva actual
+            document.querySelector(`.slide-content[data-slide="${step}"]`).classList.add('active');
+
+            // Actualizar botones del stepper
+            stepperButtons.forEach((btn, index) => {
+                if (index === step) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Actualizar botones de navegación
+            prevBtn.disabled = (step === 0);
+            nextBtn.disabled = (step === totalSteps - 1);
+        }
+
+        // Event Listeners para botones de navegación
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < totalSteps - 1) {
+                currentStep++;
+                showSlide(currentStep);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                showSlide(currentStep);
+            }
+        });
+
+        // Event Listeners para botones del stepper
+        stepperButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentStep = parseInt(btn.dataset.step);
+                showSlide(currentStep);
+            });
+        });
+
+        // Inicializar la primera diapositiva
+        showSlide(currentStep);
+    </script>
+
+</body>
+</html>
